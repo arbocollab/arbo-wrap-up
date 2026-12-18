@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESSR Wrap-up 2026 Demo</title>
+<meta name="claude:search" content="A test page for the TESSR 2026 year-end wrap-up story. Load a sample JSON for an Artist, Reviewer, Planner or No wrap-up member, edit the JSON, and see the tap-through story slides redraw in a popup. Shows spec errors in the JSON and lets you jump to any slide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:14px/1.5 Lato,ui-sans-serif,system-ui,sans-serif;color:#232323;background:#F3F5F8;display:grid;grid-template-columns:440px minmax(0,1fr);-webkit-font-smoothing:antialiased}
+button,select,textarea{font:inherit;color:inherit}
+.panel{background:#fff;border-right:1px solid #E4E7EC;display:flex;flex-direction:column;gap:14px;padding:20px;height:100vh;overflow:auto}
+h1{font-size:18px;font-weight:900;margin:0}
+.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.btn{height:34px;padding:0 10px;white-space:nowrap;border:1px solid #D7D7D7;border-radius:6px;background:#fff;font-weight:700;cursor:pointer}
+.btn:hover{border-color:#3C9BFA;color:#3C9BFA}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #3C9BFA;outline-offset:1px}
+.btn.on{background:#3C9BFA;border-color:#3C9BFA;color:#fff}
+label{font-weight:700;font-size:13px}
+textarea{width:100%;flex:1;min-height:320px;resize:vertical;border:1px solid #D7D7D7;border-radius:8px;padding:10px 12px;font:12.5px/1.55 ui-monospace,Consolas,monospace;tab-size:2;background:#FBFCFD}
+textarea.bad{border-color:#D92D20}
+.status{font-size:13px;font-weight:700;min-height:20px}
+.status.ok{color:#0B7A55}.status.bad{color:#D92D20}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.checks li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:6px;background:#F6F7F9}
+.checks .lv{font-weight:900;font-size:12px}
+.checks .error .lv{color:#D92D20}.checks .warn .lv{color:#B54708}.checks .ok .lv{color:#0B7A55}
+.checks code{font:12px ui-monospace,Consolas,monospace;background:#fff;border:1px solid #E4E7EC;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.picks{font-size:13px;color:#4B5260}.picks b{color:#232323}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{height:34px;border:1px solid #D7D7D7;border-radius:6px;padding:0 8px;background:#fff;flex:1}
+.stagewrap{position:relative;height:100vh;overflow:hidden}
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.hdr{height:46px;background:#3C9BFA;display:flex;align-items:center;padding:0 16px;gap:24px;color:#fff;font-weight:700}
+.hdr .sp{flex:1}
+.gift{width:32px;height:32px;border-radius:6px;border:0;background:#F0F7FF;color:#3C9BFA;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sub{height:36px;background:#fff;border-bottom:1px solid #F3F5F8;display:flex;align-items:center;padding:0 16px;color:#6B6B6B}
+.list{padding:16px;display:flex;flex-direction:column;gap:1px}
+.list div{height:40px;background:#fff}
+.overlay{position:absolute;inset:0;background:rgba(35,35,35,.6);display:flex;align-items:center;justify-content:center;padding:24px}
+.overlay[hidden]{display:none}
+tessr-wrapup{width:420px;height:min(760px,calc(100vh - 48px))}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#232323;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:900px){body{grid-template-columns:1fr}.panel{height:auto;border-right:0}.stagewrap{height:860px}}
+</style>
+</head>
+<body>
+<section class="panel" aria-label="JSON editor">
+  <h1>TESSR Wrap-up 2026 Demo</h1>
+  <div class="samples" role="group" aria-label="Sample JSON">
+    <button class="btn" type="button" data-sample="artist">Artist</button>
+    <button class="btn" type="button" data-sample="reviewer">Reviewer</button>
+    <button class="btn" type="button" data-sample="planner">Planner</button>
+    <button class="btn" type="button" data-sample="none">No wrap-up</button>
+  </div>
+  <label for="json">Endpoint JSON</label>
+  <textarea id="json" spellcheck="false" autocomplete="off"></textarea>
+  <div class="status" id="status" role="status"></div>
+  <ul class="checks" id="checks" aria-label="Spec check"></ul>
+  <div class="picks" id="picks"></div>
+  <div class="row">
+    <button class="btn" type="button" id="reset">Reset</button>
+    <button class="btn" type="button" id="copy">Copy JSON</button>
+    <select id="jump" aria-label="Go to slide"></select>
+  </div>
+</section>
+
+<section class="stagewrap" aria-label="Preview">
+  <div class="app" aria-hidden="true">
+    <div class="hdr"><span>TESSR</span><span>Studio</span><span>Planning</span><span>Workspace</span><span class="sp"></span></div>
+    <div class="sub">My Work</div>
+    <div class="list" id="rows"></div>
+  </div>
+  <button class="gift" id="open" type="button" aria-label="Open your wrap-up" style="position:absolute;top:7px;right:16px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+  </button>
+  <div class="overlay" id="overlay">
+    <tessr-wrapup id="wrap"></tessr-wrapup>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</section>
+
+<script src="tessr-wrapup.js"></script>
+<script>
+const SAMPLES = {
+  artist: {
+    ws_user_role_id: 1234, year: 2026, story: 'artist', display_name: 'Mei', hero: 342,
+    points_by_month: [40, 55, 60, 70, 65, 80, 120, 90, 75, 85, 70, 50],
+    top_scene: { points: 42, month: 7 },
+    events_by_month: [210, 260, 340, 300, 320, 390, 610, 450, 330, 360, 290, 90],
+    comments: 186, renditions: 128, projects: 4, episodes: 11,
+    approvals_by_weekday: [58, 61, 130, 52, 41, 0, 0]
+  },
+  reviewer: {
+    ws_user_role_id: 2468, year: 2026, story: 'reviewer', display_name: 'Ken', hero: 512,
+    events_by_month: [150, 190, 240, 260, 300, 280, 330, 410, 360, 390, 300, 120],
+    top_people: [
+      { ws_user_role_id: 21, display_name: 'Ana', count: 64, initial: 'AN', color: { bgColor: '#6B0080', textColor: '#FFFFFF' }, profile_image: 'https://cdn.example.com/avatars/21.png' },
+      { ws_user_role_id: 22, display_name: 'Raj', count: 51, initial: 'RS', color: { bgColor: '#1B355E', textColor: '#FFFFFF' }, profile_image: null },
+      { ws_user_role_id: 23, display_name: 'Zoe', count: 38, initial: 'ZL', color: { bgColor: '#3C9BFA', textColor: '#FFFFFF' }, profile_image: null }
+    ],
+    comments: 640, annotations: 1210, projects: 5, episodes: 18,
+    approvals_by_weekday: [90, 110, 85, 140, 87, 0, 0]
+  },
+  planner: {
+    ws_user_role_id: 5678, year: 2026, story: 'planner', display_name: 'Jun', hero: 2906,
+    events_by_month: [180, 220, 260, 240, 300, 280, 310, 260, 330, 760, 420, 150],
+    projects: 9,
+    entities_created: [
+      { level: 2, name: 'Processes', count: 14 },
+      { level: 3, name: 'Episodes', count: 52 },
+      { level: 4, name: 'Takes', count: 186 }
+    ],
+    cycle: { avg_days: 18, fastest_days: 6 },
+    top_people: [
+      { ws_user_role_id: 11, display_name: 'Lina', count: 11, initial: 'LT', color: { bgColor: '#6B0080', textColor: '#FFFFFF' }, profile_image: 'https://cdn.example.com/avatars/11.png' },
+      { ws_user_role_id: 12, display_name: 'Sam', count: 9, initial: 'SK', color: { bgColor: '#0B6E4F', textColor: '#FFFFFF' }, profile_image: null },
+      { ws_user_role_id: 13, display_name: 'Mei', count: 7, initial: 'MW', color: { bgColor: '#F7941D', textColor: '#1B1B1B' }, profile_image: null }
+    ]
+  },
+  none: { ws_user_role_id: 9012, year: 2026, story: 'none' }
+};
+const NAMES = { cover: 'Intro', hero: 'Hero number', points: 'Points by month', scene: 'Top scene', month: 'Most active month', receipts: 'Other activity', weekday: 'Approval day', projects: 'Projects', entities: 'Entities created', cycle: 'Cycle time', people: 'Top 3 people', tip: 'Tip', persona: 'Type', card: 'Card', none: 'No wrap-up' };
+
+const $ = (id) => document.getElementById(id);
+const ta = $('json'), wrap = $('wrap'), status = $('status'), checks = $('checks'), jump = $('jump');
+let current = 'artist', timer = null;
+
+function line(text, msg) {
+  const lc = /line (\d+) column (\d+)/i.exec(msg);
+  if (lc) return 'line ' + lc[1] + ', column ' + lc[2];
+  const pos = /position (\d+)/i.exec(msg);
+  if (pos) { const before = text.slice(0, Number(pos[1])); return 'line ' + (before.split('\n').length); }
+  return '';
+}
+function li(cls, lv, path, msg) {
+  const el = document.createElement('li'); el.className = cls;
+  const a = document.createElement('span'); a.className = 'lv'; a.textContent = lv;
+  const b = document.createElement('span');
+  if (path) { const c = document.createElement('code'); c.textContent = path; b.append(c, ' '); }
+  b.append(msg);
+  el.append(a, b); return el;
+}
+function apply() {
+  const text = ta.value;
+  let json;
+  try { json = JSON.parse(text); }
+  catch (e) {
+    const where = line(text, e.message);
+    status.className = 'status bad';
+    status.textContent = 'Broken JSON' + (where ? ' at ' + where : '') + '. The preview keeps the last good version.';
+    ta.classList.add('bad');
+    return;
+  }
+  ta.classList.remove('bad');
+  const list = TessrWrapup.check(json);
+  const errors = list.filter((x) => x.level === 'error').length;
+  status.className = errors ? 'status bad' : 'status ok';
+  status.textContent = errors ? errors + ' field' + (errors > 1 ? 's do' : ' does') + ' not match the spec.' : 'Valid JSON.';
+  checks.replaceChildren(...(list.length ? list.map((x) => li(x.level, x.level === 'error' ? 'Error' : 'Warn', x.path, x.msg)) : [li('ok', 'OK', '', 'Matches the spec.')]));
+  const idx = wrap.index, before = wrap.slideKinds.join();
+  wrap.data = json;
+  if (wrap.slideKinds.join() === before) wrap.goTo(idx);
+  const pk = wrap.picks, el = $('picks');
+  el.replaceChildren();
+  if (pk) {
+    const b1 = document.createElement('b'); b1.textContent = pk.type;
+    const b2 = document.createElement('b'); b2.textContent = pk.tip;
+    el.append('TESSR type: ', b1, ' \u00b7 Tip ' + pk.tipNumber + ' of ' + pk.tipCount + ': ', b2);
+  }
+  $('overlay').hidden = false;
+}
+function load(name) {
+  current = name;
+  document.querySelectorAll('[data-sample]').forEach((b) => b.classList.toggle('on', b.dataset.sample === name));
+  ta.value = JSON.stringify(SAMPLES[name], null, 2);
+  wrap.data = null;
+  apply();
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.querySelectorAll('[data-sample]').forEach((b) => b.addEventListener('click', () => load(b.dataset.sample)));
+ta.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(apply, 250); });
+$('reset').addEventListener('click', () => load(current));
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(ta.value); toast('JSON copied'); }
+  catch (e) { ta.select(); toast('Press Ctrl+C to copy'); }
+});
+jump.addEventListener('change', () => wrap.goTo(Number(jump.value)));
+wrap.addEventListener('slidechange', (e) => {
+  const kinds = wrap.slideKinds;
+  if (jump.options.length !== kinds.length || [...jump.options].some((o, i) => o.dataset.kind !== kinds[i])) {
+    jump.replaceChildren(...kinds.map((k, i) => { const o = document.createElement('option'); o.value = i; o.dataset.kind = k; o.textContent = (i + 1) + '. ' + (NAMES[k] || k); return o; }));
+  }
+  jump.value = String(e.detail.index);
+});
+wrap.addEventListener('close', () => { $('overlay').hidden = true; toast('close event: TESSR closes the popup'); });
+wrap.addEventListener('download', (e) => toast('Saving ' + e.detail.filename));
+wrap.addEventListener('error', (e) => {
+  status.className = 'status bad';
+  status.textContent = 'The component shows nothing: ' + e.detail.message + ' TESSR should hide the entry point.';
+  jump.replaceChildren();
+  toast('error event: ' + e.detail.message);
+});
+wrap.addEventListener('downloaderror', (e) => toast('Could not save the image: ' + e.detail.message));
+$('open').addEventListener('click', () => { $('overlay').hidden = false; wrap.goTo(0); wrap.focus(); });
+$('rows').replaceChildren(...Array.from({ length: 16 }, () => document.createElement('div')));
+const hot = window.claude && window.claude.hot;
+if (hot) hot.snapshot(() => ({ sample: current, text: ta.value }));
+function boot(d) {
+  if (d && SAMPLES[d.sample] && typeof d.text === 'string') { load(d.sample); ta.value = d.text; apply(); }
+  else load('artist');
+}
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+</script>
+</body>
+</html>

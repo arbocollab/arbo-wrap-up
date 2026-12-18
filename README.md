@@ -1,0 +1,103 @@
+# TESSR Yearly Wrap-up 2026: web component
+
+`tessr-wrapup.js` draws a member's wrap-up story from the wrap-up endpoint JSON. It holds no member data. Put it inside TESSR's own popup and give it the JSON.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `tessr-wrapup.js` | The component. One file, no dependencies. Pictures are inside it. |
+| `demo.html` | Test page: sample JSON buttons, a JSON box and a live preview. |
+| `source/` | Source, pictures (TESSR logo from app.tessr.us, illustrations, mark) and `build.py`. Run `python build.py` to rebuild `tessr-wrapup.js`. |
+
+The JSON fields follow the spec "TESSR Yearly Wrap-up 2026 Spec".
+
+## Use in Vue
+
+1. Load the file once, for example in `index.html` or the app entry:
+
+   ```js
+   import './tessr-wrapup.js';
+   ```
+
+2. Tell Vue that `tessr-wrapup` is a web component.
+
+   Vue 3 with Vite (`vite.config.js`):
+
+   ```js
+   vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === 'tessr-wrapup' } } })
+   ```
+
+   Vue 2:
+
+   ```js
+   Vue.config.ignoredElements = ['tessr-wrapup'];
+   ```
+
+3. Put it in the popup:
+
+   ```vue
+   <Modal v-model="open">
+     <tessr-wrapup :data.prop="wrapupJson" @close="open = false" />
+   </Modal>
+   ```
+
+   `wrapupJson` is the response of `GET /workspace/{ws_code}/wrap-up/2026`. On 404, do not show the entry point.
+
+## Size
+
+The story is drawn at 420 × 760 and scales down to fit its box, keeping its shape. Set the size with CSS:
+
+```css
+tessr-wrapup { width: 420px; height: min(760px, calc(100vh - 48px)); }
+```
+
+## API
+
+| Kind | Name | What it does |
+|---|---|---|
+| Property | `data` | The endpoint JSON (object or JSON text). Setting it starts the story at slide 1. |
+| Attribute | `image-base` | Base URL for a relative `profile_image`, for example `https://files.tessr.app`. |
+| Attribute | `hide-close` | Hides the X button, when the popup has its own. |
+| Attribute | `no-font` | Does not load the Lato font from Google Fonts (use when TESSR already loads Lato). |
+| Event | `close` | The member pressed X or "Back to TESSR". Close the popup. |
+| Event | `error` | The data cannot be a wrap-up: not valid JSON, not one object, or an unknown `story`. `detail = { message }`. The component shows nothing. Hide the entry point and log the message. |
+| Event | `download` | The member pressed "Download image" on the card. `detail = { blob, filename }`. The component then saves the PNG itself. Call `event.preventDefault()` to stop that and save it your own way. |
+| Event | `downloaderror` | The PNG could not be made. `detail = { message }`. |
+| Event | `slidechange` | `detail = { index, kind, total }`, for analytics. |
+| Method | `goTo(i)`, `next()`, `prev()` | Moves between slides. |
+| Method | `toPNG()` | Returns a Promise with the card as a 1080 × 1350 PNG `Blob`. |
+| Getter | `slideKinds`, `index` | The slides this member gets, and the current one. |
+| Getter | `picks` | The TESSR type and tip this member gets, or `null` when there is no story. |
+| Static | `TessrWrapup.check(json)` | Lists errors and warnings against the spec, such as missing fields or numbers sent as text. Useful in tests. |
+
+The member moves with a tap (left 30% goes back), a swipe, or the arrow keys.
+
+## What the component decides
+
+- Numbers sent as text, such as `"342"` or `"1,234"`, are read as numbers. `TessrWrapup.check()` warns about them.
+- `story` is read in any case (`"Artist"` works). An unknown story or broken JSON shows nothing and sends `error`. No data (`null`) shows nothing, with no event.
+- Whole numbers: every number in the JSON is rounded to a whole number when it comes in (0.5 rounds up). A number that rounds to 0 counts as 0, so its tile or slide hides. Points by month are rounded month by month, and the yearly total is the sum of those.
+- Which slides show: a slide whose number is 0 or empty is hidden.
+- `"story": "none"` shows the "Sorry, no wrap-up this year" screen.
+- Tip: one tip from the role's list (research page, section E: Artist 4, Reviewer 9, Planner 3), picked at random. The pick comes from `ws_user_role_id` (a number or a text code such as `"5lz9uep"`) and `year`, so a member sees the same tip every time and the card matches.
+- TESSR type: Reviewer = The Eagle Eye, Planner = The Conductor. An Artist gets The Finisher (completions, `hero`), The Problem Solver (`comments`) or The Steady Hand (`projects` + `episodes`): each number is divided by its typical value in `TYPICAL`, and the highest wins. A tie keeps the earlier type. The `TYPICAL` values are placeholders: set them from production counts before launch.
+- Avatars: `profile_image` if set, otherwise `initial` on `color.bgColor` in `color.textColor`. A broken image falls back to the initial.
+
+## Card image
+
+"Download image" draws the card on a canvas (no extra library) and saves `tessr-wrap-up-2026.png`, 1080 × 1350. The file name holds no member name.
+
+Where the save works:
+
+- TESSR: yes, it is a normal web page. Not tested in TESSR yet.
+- `demo.html` opened from your PC: yes.
+- The demo artifact on claude.ai: no. claude.ai blocks downloads that a page starts itself, so the button only shows a short message there.
+
+The PNG draws the TESSR logo and mark from `data:` images. If TESSR's security policy (CSP) blocks `data:` images, the PNG still saves, but without them. On iPhone and iPad, Safari opens the image in a preview or share sheet instead of a Downloads folder.
+
+## Not done yet
+
+- Fonts: Lato loads from Google Fonts unless `no-font` is set. If TESSR blocks Google Fonts, set `no-font` and load Lato in TESSR.
+- `TYPICAL` values for the Artist type are placeholders.
+- Not tested inside TESSR's Vue popup.
