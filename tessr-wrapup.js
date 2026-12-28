@@ -33,12 +33,13 @@
 
   // TESSR type. Reviewer and Planner have one fixed type.
   // Artist gets the type whose number is highest against its TYPICAL value (no comparison between members).
+  // Each type: name, description, four-letter word, the traits behind the word.
   const TYPES = {
-    finisher: ['The Finisher', 'You see work through to the end. Your team can count on that.'],
-    solver: ['The Problem Solver', 'Your notes keep the conversation going, so problems get solved sooner.'],
-    steady: ['The Steady Hand', 'You worked across many projects and episodes, and kept each one moving.'],
-    eagle: ['The Eagle Eye', 'You notice the small things, and the work is better for it.'],
-    conductor: ['The Conductor', 'You keep the production in time, so everyone knows what comes next.']
+    finisher: ['The Torchbearer', 'You carry the light and keep the flame going, with great motivation, until every piece is complete.', 'FIRE', 'Focused • Inspiring • Resilient • Enduring'],
+    solver: ['The Wizard', 'You work through challenges until everything falls into place, using your skills and knowledge.', 'CAST', 'Calm • Adaptable • Solution-Oriented • Tenacious'],
+    steady: ['The Guardian', "You're tireless and always present, keeping things flowing steadily and never giving up, whatever the setbacks.", 'TRUE', 'Tireless • Reliable • Unwavering • Ever-Present'],
+    eagle: ['The Seer', 'You see what others miss, bringing every piece into focus with your notes and sketches.', 'VIEW', 'Visionary • Intuitive • Eagle-Eyed • Watchful'],
+    conductor: ['The Knight', 'You never shy away from your assignments, carrying out every one with a diligence that everyone can rely on.', 'BOLD', 'Balanced • Organised • Laser-Focused • Diligent']
   };
   // Typical yearly numbers for an Artist. Set them from production counts before launch.
   const TYPICAL = { completions: 150, comments: 150, projectsEpisodes: 10 };
@@ -55,34 +56,42 @@
     return best[0];
   }
   const HERO = {
-    artist: { pre: 'You completed', post: 'scenes this year.', sub: 'Thank you. Each one moved the production forward.', tile: 'scenes completed' },
-    reviewer: { pre: 'You approved', post: 'scenes this year.', sub: 'Your eye kept the work on track.', tile: 'scenes approved' },
-    planner: { pre: 'You created', post: 'scenes for your team.', sub: 'Every one of them started with you.', tile: 'scenes created' }
+    artist: { pre: 'You brought', post: ' to life this year', sub: 'Look at you! Creating must be second nature to you!', tile: 'completed' },
+    reviewer: { pre: 'You green-lit', post: ' this year', sub: "Give yourself a pat on the back, and your team too! That's no small feat!", tile: 'green-lit' },
+    planner: { pre: 'You set in motion', post: ' for your team', sub: "Wow, look at how you've kept the wheels turning all year long!", tile: 'created' }
   };
-  // One tip per member, picked at random from the role's list (research page, section E).
+  // One tip per member, picked at random from the role's list plus the EVERYONE list.
   // The pick is fixed per member: the same ws_user_role_id and year always get the same tip.
+  const EVERYONE = [
+    ['Set your start page', 'Want a specific page to greet you when you open the app? Just click the star at the top left of any page to make it your start page.'],
+    ['Comment notifications', "Less clutter means more focus. Go to the notification icon > Notification Settings > Comments, and switch from 'All Work' to 'My Work.' You can adjust the rest from there too."],
+    ['A better search', "Search anything from the search bar at the top right (or press Ctrl+K), then Ctrl+Click a result to open it in a new tab, so you don't lose your current page."]
+  ];
   const TIPS = {
     artist: [
-      ['Select mode in My Work', 'Select several scenes in the same Take and change their status in one step.'],
-      ['Manage columns', 'In the Item Table, use Manage columns to hide, show or reorder columns. Keep only what you need.'],
-      ['Default sorting', 'Set your default sort order once in My Settings, Preferences, Sorting.'],
-      ['Assigned Comments', 'Insights, Assigned Comments, shows every comment assigned to you in one list.']
+      ['My Work > Select mode', "You can now choose multiple pieces at once. Just click the 'Select' box at the top to get started."],
+      ['Columns in table view', "Good news! Columns can now be hidden and rearranged. Click the 'Columns' icon in the table's top-right corner to set them up."],
+      ['Default sorting', 'No more re-sorting your view every time. You can now set your default sorting in My Settings > Preferences > Sorting.'],
+      ['Insights > Assigned comments', "On the 'Comments' page, all your assigned comments are now in one place. No more filtering them yourself!"],
+      ...EVERYONE
     ],
     reviewer: [
-      ['Annotate a frame', 'In Review, pause on a frame and draw on it. Your note stays on the exact spot.'],
-      ['Mention a frame', 'Mention the current frame in a comment. It adds an orange marker on the seek bar.'],
-      ['Voice comment', 'Record a voice comment of up to 5 minutes when typing takes too long.'],
-      ['Assign a comment', 'Type @ and tick "Assign to". The comment lands in that person\'s list.'],
-      ['Download notes', 'Download the annotated frames or a note file to share outside a review session.'],
-      ['Skip scenes in Review', 'In Review Preferences, skip Completed scenes or scenes with no rendition.'],
-      ['Recommended Playlists', 'Pick a Recommended tile and fill in the filters. TESSR builds the playlist for you.'],
-      ['Review without saving', 'A Recommended tile can open a review without saving a playlist.'],
-      ['Share a playlist', 'Share a playlist with View or Edit access, so your team reviews the same set.']
+      ['Frame-accurate annotations', 'While reviewing, you can now annotate directly on a paused frame. Each note leaves a marker on the timeline, so you can jump back to it anytime.'],
+      ['Mentioning a frame in a comment', 'Feedback is easier when everyone knows exactly which frame you mean. Mention one in your comment, and clicking it takes you right there, marked in orange on the timeline.'],
+      ['Voice note', "Sometimes it's just easier to say it out loud. Record a voice note of up to 5 minutes and skip the long typing. Less confusion too!"],
+      ['Assign a comment', "With just an '@', a tick on 'Assign to' and their name, your comment goes straight to the right person, with a notification and a spot in their Insights."],
+      ['Download notes', "You don't have to be in Review to collaborate. Just click the download icon at the top left of the player to save your annotations or notes."],
+      ['Filter what to review', 'Only want to see certain tasks in Review? Click the settings icon in the top-right corner and go to Preferences > Skip Tasks to choose what to skip.'],
+      ['Recommended Playlists', 'Have you tried creating your own to-do list? Go to Studio > Playlist > Recommended Playlists, then just pick a template, set the filters and voilà! Your list is ready and updates in real time.'],
+      ['Review without saving a playlist', "You don't have to save a playlist to start reviewing work. Just use it as a filtered list instead: click the template, then click 'Review Tasks.'"],
+      ['Shared Playlist', "Your team can now see and review the same playlist as you. Go to Studio > Playlist, open the playlist you want, click Share and select people. It's an easy way to keep everyone on the same page!"],
+      ...EVERYONE
     ],
     planner: [
-      ['Bulk metric in Update', 'In Update, select tiles and change a metric for all of them at once.'],
-      ['Work distribution', 'Open Work distribution in Update to see each person\'s workload in a Take.'],
-      ['Teams', 'Make a team in Team Lounge and attach it to a project in one step.']
+      ['Bulk update', 'Things move faster in tables now. Select your items (Shift+Click picks a whole range at once), then update the field for all of them in one go.'],
+      ['Work Distribution', "Balancing your team's workload is easier when you can see how busy each person is. You'll find it under Update > Work Distribution."],
+      ['Create a team', 'In case you missed it, you can create a new team in Team Lounge and attach it to a project straight away.'],
+      ...EVERYONE
     ]
   };
   function pickTip(story, d) {
@@ -140,7 +149,7 @@ button{font-family:inherit;cursor:pointer}
 .slide{position:absolute;inset:0;z-index:6;pointer-events:none;padding:96px 28px 28px;display:flex;flex-direction:column;animation:in .35s ease both}
 .slide.tall{padding:110px 28px 32px}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.slide{animation:none}.stage{transition:none}}
+@media (prefers-reduced-motion:reduce){.slide,.wbtn.unwrap{animation:none}.stage{transition:none}}
 .rel{position:relative}
 .deco{position:absolute;border-radius:50%}
 .front{position:relative;z-index:7;pointer-events:auto}
@@ -148,7 +157,9 @@ button{font-family:inherit;cursor:pointer}
 .wbtn{height:40px;padding:0 20px;border-radius:6px;font-size:14px;font-weight:700;border:0;transition:background .15s,color .15s}
 .wbtn.pri{background:#3C9BFA;color:#fff}.wbtn.pri:hover{background:#2D8DE8}
 .wbtn.sec{background:#fff;color:#232323;border:1px solid #D7D7D7}.wbtn.sec:hover{background:#FEECDC;color:#F7941D;border-color:#F7941D}
-.wbtn.dark{background:#232323;color:#fff}.wbtn.dark:hover{background:#F7941D}
+.wbtn.unwrap{align-self:stretch;height:84px;border-radius:12px;font-size:34px;font-weight:900;letter-spacing:-.5px;background:#fff;color:#232323;animation:unwrap 1.8s ease-in-out infinite}
+.wbtn.unwrap:hover{background:#FEECDC;color:#232323}.wbtn.unwrap:active{animation:none;transform:scale(.95)}
+@keyframes unwrap{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{transform:scale(1.035)}100%{transform:scale(1);box-shadow:0 0 0 22px rgba(255,255,255,0)}}
 .wbtn:focus-visible{outline:2px solid #F7941D;outline-offset:2px}
 .t20{font-size:20px;font-weight:700}
 .t30{font-size:30px;line-height:1.15;font-weight:800}
@@ -173,7 +184,6 @@ button{font-family:inherit;cursor:pointer}
 .tile{border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px}
 .tile .n{font-size:44px;line-height:1;font-weight:900}
 .tile .l{font-size:15px;line-height:1.3;font-weight:700}
-.tile .note{font-size:13px;line-height:1.35;opacity:.85}
 .ents{display:flex;flex-direction:column;gap:12px;flex:1}
 .ent{flex:1;border-radius:8px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}
 .ent .l{font-size:22px;font-weight:800}.ent .n{font-size:56px;line-height:1;font-weight:900}
@@ -190,9 +200,10 @@ button{font-family:inherit;cursor:pointer}
 .tipbox{background:#fff;border:1px solid #D7D7D7;border-radius:8px;padding:16px;display:flex;gap:14px;align-items:flex-start}
 .tipic{width:36px;height:36px;flex:none;border-radius:6px;background:#FEECDC;color:#F7941D;display:flex;align-items:center;justify-content:center}
 .card{background:#fff;color:#232323;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px}
-.card .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .card .ttl{font-size:22px;line-height:1.15;font-weight:900;overflow-wrap:anywhere}
 .card .mark{width:44px;height:44px;flex:none}.card .mark svg{width:100%;height:100%;display:block}
+.card .roll{font-size:15px;font-weight:700;color:#6B6B6B;margin-top:6px}
 .card .type{background:#1B355E;color:#fff;border-radius:8px;padding:16px}
 .card .type .k{font-size:13px;font-weight:700;color:#A3D4F5}.card .type .v{font-size:30px;font-weight:900;margin-top:2px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -220,7 +231,11 @@ button{font-family:inherit;cursor:pointer}
   const arr = (v, n) => (Array.isArray(v) ? Array.from({ length: n }, (_, k) => num(v[k])) : null);
   const fmt = (n) => (Math.round(Number(n)) || 0).toLocaleString('en-US');
   const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const plural = (n, one, many) => (n === 1 ? one : many);
   const str = (v) => (v == null ? '' : String(v));
+
+  const thanks = (name) => 'Thank you' + (name ? ', ' + name + ',' : '') + ' for sharing your story with us';
+  const ROLL = 'And... roll credits 🎬';
 
   function h(tag, attrs, ...kids) {
     const e = document.createElement(tag);
@@ -262,11 +277,13 @@ button{font-family:inherit;cursor:pointer}
     if (!STORIES.includes(story)) return { order: [], error: 'Unknown story: ' + String(JSON.stringify(json.story === undefined ? null : json.story)).slice(0, 40) + '.' };
     const d = json;
     const m = {
-      story, year: num(d.year) || 2026, name: str(d.display_name).trim() || 'You',
+      story, year: num(d.year) || 2026, name: str(d.display_name).trim(),
       hero: num(d.hero),
       events: arr(d.events_by_month, 12) || Array(12).fill(0),
       points: arr(d.points_by_month, 12),
       topScene: d.top_scene && typeof d.top_scene === 'object' ? { points: num(d.top_scene.points), month: num(d.top_scene.month) } : null,
+      // Optional: used only for the line under the most active month(s). Without them the line hides.
+      byMonth: { comments: arr(d.comments_by_month, 12), renditions: arr(d.renditions_by_month, 12), statuses: arr(d.statuses_by_month, 12) },
       weekday: arr(d.approvals_by_weekday, 7) || Array(7).fill(0),
       projects: num(d.projects),
       cycle: d.cycle && typeof d.cycle === 'object' ? { avg: num(d.cycle.avg_days), fast: num(d.cycle.fastest_days) } : null,
@@ -276,13 +293,21 @@ button{font-family:inherit;cursor:pointer}
         .sort((a, b) => a.level - b.level),
       people: (Array.isArray(d.top_people) ? d.top_people : []).filter((p) => p && typeof p === 'object').slice(0, 3)
     };
-    m.tiles = story === 'artist'
-      ? [[num(d.comments), 'comments left', 'Every note helps.'], [num(d.renditions), 'renditions uploaded', 'Each one a step closer.'], [m.projects, 'projects worked on', 'Thank you for your part.'], [num(d.episodes), 'episodes worked on', 'One take at a time.']]
-      : story === 'reviewer'
-        ? [[num(d.comments), 'comments left', 'Every note helps.'], [num(d.annotations), 'annotations made', 'Right on the frame.'], [m.projects, 'projects worked on', 'Thank you for your part.'], [num(d.episodes), 'episodes worked on', 'One take at a time.']]
+    // Highlights tiles: number, words before it, one, many, label on the last card.
+    const tile = (n, pre, one, many, card) => ({ n: num(n), pre, one, many, card });
+    const shared = [
+      tile(d.projects, 'You worked on', 'project', 'projects', 'projects worked on'),
+      tile(d.episodes, 'You contributed to', 'episode', 'episodes', 'episodes contributed to')
+    ];
+    const left = tile(d.comments, 'You left', 'comment', 'comments', 'comments shared');
+    m.tiles = story === 'artist' ? [left, tile(d.renditions, 'You uploaded', 'rendition', 'renditions', 'renditions uploaded'), ...shared]
+      : story === 'reviewer' ? [left, tile(d.annotations, 'You made', 'annotation', 'annotations', 'annotations made'), ...shared]
         : [];
-    m.tiles = m.tiles.filter((t) => t[0] > 0);
+    m.tiles = m.tiles.filter((t) => t.n > 0);
     m.ents = m.entities.filter((e) => e.count > 0);
+    // The studio's own name for the episode level, such as "Episodes".
+    const lv3 = m.entities.find((e) => e.level === 3 && e.name.trim());
+    m.levelName = lv3 ? lv3.name.trim().toLowerCase() : 'episodes';
     const pointsTotal = m.points ? sum(m.points) : 0;
     m.pointsTotal = pointsTotal;
     m.show = {
@@ -365,6 +390,8 @@ button{font-family:inherit;cursor:pointer}
     }
     if (typeof json.display_name !== 'string' || !json.display_name.trim()) err('display_name', 'Must be text.');
     needNum('hero'); needArr('events_by_month', 12);
+    // Optional arrays: checked only when sent.
+    ['comments_by_month', story === 'artist' ? 'renditions_by_month' : 'statuses_by_month'].forEach((k) => { if (k in json) needArr(k, 12, true); });
     if (story === 'artist') {
       needArr('points_by_month', 12, true);
       if (!('top_scene' in json)) err('top_scene', 'Missing.');
@@ -551,12 +578,11 @@ button{font-family:inherit;cursor:pointer}
         h('div', { class: 'deco', style: { left: '-60px', right: '-60px', bottom: '-180px', height: '420px', background: '#FED664' } }),
         h('div', { class: 'deco', style: { left: '-140px', right: '120px', bottom: '-250px', height: '420px', background: '#F7941D' } }),
         h('div', { class: 'deco', style: { left: '160px', right: '-160px', bottom: '-280px', height: '420px', background: '#1B355E' } }),
-        h('div', { class: 't20 rel' }, m.name + ', this is'),
-        h('div', { class: 'rel', style: { fontSize: '64px', lineHeight: '.98', fontWeight: 900, letterSpacing: '-1.5px', marginTop: '8px' } }, 'Your ' + m.year + ' in TESSR'),
-        h('div', { class: 'rel', style: { fontSize: '16px', lineHeight: '1.45', marginTop: '16px', maxWidth: '300px' } }, 'A look back at the work you made with your team this year.'),
+        h('div', { class: 'sub20 rel' }, "Every great story has a main character. And right now, it's you" + (m.name ? ', ' + m.name : '') + '!'),
+        h('div', { class: 'rel', style: { fontSize: '52px', lineHeight: '1', fontWeight: 900, letterSpacing: '-1.2px', marginTop: '14px' } }, 'Ready to unwrap your story?'),
         (() => { const d = raw(ILLU_COVER, 'illo rel'); d.style.marginTop = '28px'; return d; })(),
         h('div', { class: 'fill' }),
-        h('button', { class: 'wbtn dark front', type: 'button', style: { alignSelf: 'flex-start', height: '48px', padding: '0 28px', fontSize: '16px' }, onclick: () => this.next() }, 'Start')
+        h('button', { class: 'wbtn unwrap front', type: 'button', onclick: () => this.next() }, 'Unwrap')
       );
     }
     _s_hero(m) {
@@ -566,7 +592,7 @@ button{font-family:inherit;cursor:pointer}
         h('div', { class: 'deco', style: { width: '340px', height: '340px', background: 'rgba(255,255,255,.18)', right: '-110px', top: '150px' } }),
         h('div', { class: 't30 rel' }, c.pre),
         h('div', { class: 'big rel', style: { fontSize: size + 'px', marginTop: '4px' } }, n),
-        h('div', { class: 't30 rel' }, c.post),
+        h('div', { class: 't30 rel' }, plural(m.hero, 'piece', 'pieces') + c.post),
         h('div', { class: 'fill' }),
         h('div', { class: 'sub20 rel' }, c.sub)
       );
@@ -584,8 +610,8 @@ button{font-family:inherit;cursor:pointer}
     _s_points(m) {
       const mx = Math.max(...m.points);
       return h('div', { class: 'slide', style: { gap: '12px' } },
-        h('div', { style: { fontSize: '36px', lineHeight: '1.08', fontWeight: 900 } }, 'You collected ', h('span', { class: 'or' }, fmt(m.pointsTotal)), ' target points this year.'),
-        h('div', { class: 'b18' }, 'Every point is work you moved forward. Thank you for each one.'),
+        h('div', { style: { fontSize: '36px', lineHeight: '1.08', fontWeight: 900 } }, 'In total, you collected ', h('span', { class: 'or' }, fmt(m.pointsTotal)), plural(m.pointsTotal, ' target point', ' target points')),
+        h('div', { class: 'b18' }, m.show.scene ? 'Can you guess your highest score?' : 'Every point is work you moved forward.'),
         h('div', { class: 'fill' }),
         this._bars(m.points, { height: 260, labels: ML.map((x) => x[0]), color: (v) => (v === mx ? '#F7941D' : '#232323') })
       );
@@ -593,15 +619,28 @@ button{font-family:inherit;cursor:pointer}
     _s_scene(m) {
       return h('div', { class: 'slide tall', style: { gap: '12px' } },
         h('div', { class: 'deco', style: { width: '300px', height: '300px', background: '#FED664', right: '-150px', top: '330px' } }),
-        h('div', { class: 't30 rel' }, 'Your top scene earned you'),
+        h('div', { class: 't30 rel' }, m.show.points ? 'Drumroll… it was' : 'Your highest score was'),
         h('div', { class: 'big rel' }, fmt(m.topScene.points)),
-        h('div', { class: 't30 rel' }, 'target points.'),
+        h('div', { class: 't30 rel' }, plural(m.topScene.points, 'target point!', 'target points!')),
         h('div', { class: 'fill' }),
-        h('div', { class: 'sub20 rel', style: { maxWidth: '260px' } }, 'No other scene earned you more. It was done in ' + MF[m.topScene.month - 1] + '.')
+        h('div', { class: 'sub20 rel', style: { maxWidth: '260px' } }, 'Psst… you earned it in ' + MF[m.topScene.month - 1] + ". What's your secret?")
       );
     }
     _topMonths(m, n) {
       return m.events.map((v, k) => [v, k]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, n).map((x) => x[1]);
+    }
+    // The line under the most active month(s). It uses only the numbers that were sent.
+    _monthLine(m, top) {
+      const total = (k) => (m.byMonth[k] ? sum(top.map((n) => m.byMonth[k][n])) : 0);
+      const c = total('comments'), r = total('renditions'), s = total('statuses');
+      const times = 'commented ' + fmt(c) + plural(c, ' time', ' times');
+      const statuses = 'updated ' + fmt(s) + plural(s, ' status', ' statuses');
+      const month = MF[top[0]];
+      const [lead, parts] = m.story === 'artist' ? ['In those months', [c && times, r && 'uploaded ' + fmt(r) + plural(r, ' rendition', ' renditions')]]
+        : m.story === 'reviewer' ? ['During ' + month, [c && times, s && statuses]]
+          : ['In ' + month, [s && statuses, c && 'shared ' + fmt(c) + plural(c, ' comment', ' comments')]];
+      const on = parts.filter(Boolean);
+      return on.length ? h('div', { class: 'b18' }, lead + ', you ' + on.join(' and ') + '.') : null;
     }
     _s_month(m) {
       const podium = m.story === 'artist';
@@ -609,10 +648,10 @@ button{font-family:inherit;cursor:pointer}
       if (podium) {
         const pc = { 1: ['#F7941D', 88], 2: ['#3C9BFA', 64], 3: ['#1B355E', 46] };
         return h('div', { class: 'slide', style: { gap: '12px' } },
-          h('div', { class: 'h40' }, 'Your top 3 months of the year'),
-          h('div', { style: { fontSize: '16px', lineHeight: '1.45' } }, MF[top[0]] + ' was your most active month.'),
+          h('div', { class: 'h34' }, MF[top[0]] + ', ' + MF[top[1]] + ', and ' + MF[top[2]] + ' were your 3 most active months'),
+          this._monthLine(m, top),
           h('div', { class: 'fill' }),
-          h('div', { class: 'bars', style: { height: '340px', gap: '10px' } },
+          h('div', { class: 'bars', style: { height: '300px', gap: '10px' } },
             [1, 0, 2].map((n) => h('div', { class: 'pod' },
               h('div', { class: 'm' }, MF[top[n]]),
               h('div', { class: 'b', style: { height: pc[n + 1][1] + '%', background: pc[n + 1][0] } }, String(n + 1))
@@ -621,7 +660,8 @@ button{font-family:inherit;cursor:pointer}
         );
       }
       return h('div', { class: 'slide', style: { gap: '12px' } },
-        h('div', { class: 'h40' }, MF[top[0]] + ' was your most active month.'),
+        h('div', { class: 'h40' }, MF[top[0]] + ' was your most active month'),
+        this._monthLine(m, top),
         h('div', { class: 'fill' }),
         this._bars(m.events, { height: 300, labels: ML.map((x) => x[0]), color: (v, k) => (top.includes(k) ? '#F7941D' : '#232323') })
       );
@@ -629,17 +669,17 @@ button{font-family:inherit;cursor:pointer}
     _s_receipts(m) {
       const tc = [['#F7941D', '#fff'], ['#FFFFFF', '#232323'], ['#FED664', '#232323'], ['#3C9BFA', '#fff']];
       return h('div', { class: 'slide', style: { gap: '20px' } },
-        h('div', { class: 'h34' }, 'A few more moments from your year.'),
+        h('div', { class: 'h34' }, "There's more to your story. It doesn't end there!"),
         h('div', { class: 'tiles' }, m.tiles.map((t, n) => h('div', { class: 'tile', style: { background: tc[n][0], color: tc[n][1] } },
-          h('div', { class: 'n' }, fmt(t[0])), h('div', { class: 'l' }, t[1]), h('div', { class: 'fill' }), h('div', { class: 'note' }, t[2])
+          h('div', { class: 'l' }, t.pre), h('div', { class: 'n' }, fmt(t.n)), h('div', { class: 'l' }, plural(t.n, t.one, t.many))
         )))
       );
     }
     _s_weekday(m) {
       const wv = m.weekday, total = sum(wv), mx = Math.max(...wv), wi = wv.indexOf(mx), wp = Math.round(mx / total * 100);
-      const line = m.story === 'artist' ? wp + '% of your scenes were approved on a ' + DF[wi] + '.' : wp + '% of the scenes you approved were on a ' + DF[wi] + '.';
+      const line = m.story === 'artist' ? wp + '% of your pieces got the green light on this day.' : 'You green-lit ' + wp + '% of the pieces on this day.';
       return h('div', { class: 'slide', style: { gap: '12px' } },
-        h('div', { class: 'h40' }, h('span', { class: 'or' }, DF[wi]), ' is your approval day.'),
+        h('div', { class: 'h40' }, h('span', { class: 'or' }, DF[wi]), ' is your green-light day'),
         h('div', { class: 'b18' }, line),
         h('div', { class: 'fill' }),
         this._bars(wv, { height: 280, gap: 10, scale: 82, labels: DL, pct: wv.map((v) => Math.round(v / total * 100) + '%'), color: (v, k) => (k === wi ? '#F7941D' : '#A3D4F5') })
@@ -648,17 +688,17 @@ button{font-family:inherit;cursor:pointer}
     _s_projects(m) {
       return h('div', { class: 'slide tall' },
         h('div', { class: 'deco', style: { width: '340px', height: '340px', background: 'rgba(255,255,255,.18)', right: '-110px', top: '150px' } }),
-        h('div', { class: 't30 rel' }, 'You worked on'),
+        h('div', { class: 't30 rel' }, 'You handled'),
         h('div', { class: 'big rel', style: { marginTop: '4px' } }, fmt(m.projects)),
-        h('div', { class: 't30 rel' }, m.projects === 1 ? 'project this year.' : 'projects this year.'),
+        h('div', { class: 't30 rel' }, m.projects === 1 ? 'project this year' : 'projects this year'),
         h('div', { class: 'fill' }),
-        h('div', { class: 'sub20 rel' }, 'Thank you for keeping them all moving.')
+        h('div', { class: 'sub20 rel' }, 'Your plans went well, turning every story into something better!')
       );
     }
     _s_entities(m) {
       const ec = [['#FED664', '#232323'], ['#3C9BFA', '#fff'], ['#F7941D', '#fff']];
       return h('div', { class: 'slide', style: { gap: '20px' } },
-        h('div', { class: 'h34' }, 'You built the structure your team worked in.'),
+        h('div', { class: 'h34' }, 'Your plans tell their own story'),
         h('div', { class: 'ents' }, m.ents.slice(0, 3).map((e, n) => h('div', { class: 'ent', style: { background: ec[n][0], color: ec[n][1] } },
           h('div', { class: 'l' }, e.name), h('div', { class: 'n' }, fmt(e.count))
         )))
@@ -666,11 +706,10 @@ button{font-family:inherit;cursor:pointer}
     }
     _s_cycle(m) {
       return h('div', { class: 'slide', style: { gap: '16px' } },
-        h('div', { class: 't30' }, 'From start to finish, your episodes took'),
+        h('div', { class: 't30' }, 'On average, your ' + m.levelName + ' took'),
         h('div', { style: { display: 'flex', alignItems: 'baseline', gap: '12px' } }, h('div', { class: 'big' }, fmt(m.cycle.avg)), h('div', { class: 't30' }, m.cycle.avg === 1 ? 'day' : 'days')),
-        h('div', { class: 't20' }, 'on average.'),
         h('div', { class: 'fill' }),
-        m.cycle.fast > 0 ? h('div', { class: 'fast' }, h('div', { class: 'b18' }, 'Your fastest episode'), h('div', { class: 'n' }, fmt(m.cycle.fast) + (m.cycle.fast === 1 ? ' day' : ' days'))) : null
+        m.cycle.fast > 0 ? h('div', { class: 'fast' }, h('div', { class: 'b18' }, 'The fastest one?'), h('div', { class: 'n' }, fmt(m.cycle.fast) + (m.cycle.fast === 1 ? ' day' : ' days'))) : null
       );
     }
     _avatar(p, pos, rank) {
@@ -690,9 +729,10 @@ button{font-family:inherit;cursor:pointer}
     _s_people(m) {
       const pos = [{ x: 228, y: 0, s: 120, f: 36 }, { x: 236, y: 156, s: 96, f: 28 }, { x: 24, y: 64, s: 84, f: 24 }];
       const rev = m.story === 'reviewer';
-      const line = (c) => (rev ? fmt(c) + (c === 1 ? ' scene assigned' : ' scenes assigned') : fmt(c) + (c === 1 ? ' process shared' : ' processes shared'));
+      const line = (c) => (rev ? fmt(c) + (c === 1 ? ' piece assigned' : ' pieces assigned') : fmt(c) + (c === 1 ? ' process shared' : ' processes shared'));
       return h('div', { class: 'slide', style: { gap: '12px' } },
-        h('div', { style: { fontSize: '32px', lineHeight: '1.1', fontWeight: 900 } }, rev ? 'The people you assigned the most scenes to' : 'The people you worked with most'),
+        h('div', { style: { fontSize: '32px', lineHeight: '1.1', fontWeight: 900 } }, "Guess who you've worked with the most this year"),
+        h('div', { style: { fontSize: '16px', lineHeight: '1.4', fontWeight: 700 } }, 'Perhaps a little celebration is in order?'),
         h('div', { class: 'bubbles' }, m.people.map((p, n) => this._avatar(p, pos[n], n + 1)), h('div', { class: 'you' }, 'You')),
         h('div', { class: 'rows' }, m.people.map((p, n) => h('div', { class: 'row' },
           h('div', { class: 'r' }, String(n + 1)), h('div', { class: 'nm' }, str(p.display_name)), h('div', { class: 'ln' }, line(num(p.count)))
@@ -704,7 +744,7 @@ button{font-family:inherit;cursor:pointer}
       const ic = h('div', { class: 'tipic' }); ic.innerHTML = ICON_BULB;
       return h('div', { class: 'slide', style: { gap: '16px' } },
         raw(ILLU_TIP, 'illo'),
-        h('div', { style: { fontSize: '32px', lineHeight: '1.1', fontWeight: 900 } }, 'Did you know?'),
+        h('div', { style: { fontSize: '32px', lineHeight: '1.1', fontWeight: 900 } }, 'A little look behind the scenes'),
         h('div', { class: 'p18' }, 'One small thing that can save you time in ' + (m.year + 1) + '.'),
         h('div', { class: 'tipbox' }, ic, h('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
           h('div', { style: { fontSize: '16px', fontWeight: 700 } }, t.title),
@@ -717,21 +757,23 @@ button{font-family:inherit;cursor:pointer}
       return h('div', { class: 'slide', style: { gap: '14px' } },
         h('div', { class: 'deco', style: { width: '300px', height: '300px', background: '#F7941D', opacity: '.9', right: '-120px', top: '-80px' } }),
         h('div', { class: 'deco', style: { width: '260px', height: '260px', background: '#3C9BFA', left: '-90px', bottom: '-110px' } }),
-        h('div', { class: 'b18 rel' }, 'Your TESSR type'),
+        h('div', { class: 'b18 rel' }, 'Bringing your story to life, you became'),
         h('div', { class: 'rel', style: { fontSize: '56px', lineHeight: '1', fontWeight: 900, letterSpacing: '-1px' } }, t[0]),
-        h('div', { class: 'p18 rel' }, t[1])
+        h('div', { class: 'p18 rel' }, t[1]),
+        h('div', { class: 'rel', style: { fontSize: '44px', lineHeight: '1', fontWeight: 900, letterSpacing: '2px', color: '#FED664', marginTop: '18px' } }, t[2]),
+        h('div', { class: 'b18 rel' }, t[3])
       );
     }
     _cardStats(m) {
-      const hero = m.show.hero ? [{ n: fmt(m.hero), l: HERO[m.story].tile }] : [];
-      const am = m.show.month ? [{ n: ML[this._topMonths(m, 1)[0]], l: 'most active month' }] : [];
-      const tiles = (k) => m.tiles.slice(0, k).map((t) => ({ n: fmt(t[0]), l: t[1] }));
+      const hero = m.show.hero ? [{ n: fmt(m.hero), l: plural(m.hero, 'piece ', 'pieces ') + HERO[m.story].tile }] : [];
+      const am = m.show.month ? [{ n: ML[this._topMonths(m, 1)[0]], l: 'your most active month' }] : [];
+      const tiles = (k) => m.tiles.slice(0, k).map((t) => ({ n: fmt(t.n), l: t.card }));
       let out;
-      if (m.story === 'artist') out = hero.concat(m.show.points ? [{ n: fmt(m.pointsTotal), l: 'target points' }] : []).concat(tiles(m.show.points ? 1 : 2)).concat(am);
+      if (m.story === 'artist') out = hero.concat(m.show.points ? [{ n: fmt(m.pointsTotal), l: 'target points collected' }] : []).concat(tiles(m.show.points ? 1 : 2)).concat(am);
       else if (m.story === 'reviewer') out = hero.concat(tiles(2)).concat(am);
       else {
         const ep = m.ents.find((e) => e.level === 3) || m.ents[0];
-        out = hero.concat(m.show.projects ? [{ n: fmt(m.projects), l: 'projects worked on' }] : [])
+        out = hero.concat(m.show.projects ? [{ n: fmt(m.projects), l: 'projects handled' }] : [])
           .concat(ep ? [{ n: fmt(ep.count), l: ep.name.toLowerCase() + ' created' }] : []).concat(am);
       }
       return out.slice(0, 4);
@@ -740,10 +782,10 @@ button{font-family:inherit;cursor:pointer}
       const mark = raw(MARK, 'mark');
       return h('div', { class: 'slide', style: { padding: '84px 20px 20px', gap: '14px' } },
         h('div', { class: 'card front' },
-          h('div', { class: 'hd' }, h('div', { class: 'ttl' }, m.name + "'s " + m.year, h('br'), 'in TESSR'), mark),
-          h('div', { class: 'type' }, h('div', { class: 'k' }, 'TESSR type'), h('div', { class: 'v' }, m.type[0])),
+          h('div', { class: 'hd' }, h('div', null, h('div', { class: 'ttl' }, thanks(m.name)), h('div', { class: 'roll' }, ROLL)), mark),
+          h('div', { class: 'type' }, h('div', { class: 'k' }, 'Your type'), h('div', { class: 'v' }, m.type[0])),
           h('div', { class: 'stats' }, this._cardStats(m).map((k) => h('div', { class: 'stat' }, h('div', { class: 'n' }, k.n), h('div', { class: 'l' }, k.l)))),
-          m.people.length ? h('div', { class: 'partner' }, 'Top partner: ', h('b', null, str(m.people[0].display_name))) : null
+          m.people.length ? h('div', { class: 'partner' }, 'Co-star: ', h('b', null, str(m.people[0].display_name))) : null
         ),
         h('div', { class: 'fill' }),
         h('div', { class: 'btns front' },
@@ -808,20 +850,27 @@ button{font-family:inherit;cursor:pointer}
       const P = 22, CW = 380, IW = CW - P * 2;
       const statsH = rows ? rows * 76 + (rows - 1) * 10 : 0;
       const partner = m.people.length ? str(m.people[0].display_name) : '';
-      const CH = P + 51 + 14 + 80 + (rows ? 14 + statsH : 0) + (partner ? 14 + 18 : 0) + P;
+      // Title: at most 3 lines. A very long name is cut, never the thank-you itself.
+      font(900, 22);
+      const TW = IW - 56;
+      let nm = m.name, title = wrap(thanks(nm), TW, 99);
+      while (nm.length > 1 && (title.length > 3 || title.some((t) => c.measureText(t).width > TW))) {
+        nm = nm.replace(/…$/, '').slice(0, -1).trim() + '…';
+        title = wrap(thanks(nm), TW, 99);
+      }
+      const HH = title.length * 25 + 24;
+      const CH = P + HH + 14 + 80 + (rows ? 14 + statsH : 0) + (partner ? 14 + 18 : 0) + P;
       const X = 20, Y = Math.max(52, Math.round((LH - CH) / 2) + 10);
       c.save(); c.shadowColor = 'rgba(0,0,0,.16)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
       box(X, Y, CW, CH, 12, '#fff'); c.restore();
       let y = Y + P;
-      font(900, 22);
-      const tail = "'s " + m.year;
-      text(fit(m.name, IW - 56 - c.measureText(tail).width) + tail, X + P, y, 900, 22, '#232323');
-      text('in TESSR', X + P, y + 25, 900, 22, '#232323');
+      title.forEach((t, k) => text(t, X + P, y + k * 25, 900, 22, '#232323'));
+      text(ROLL, X + P, y + title.length * 25 + 6, 700, 15, '#6B6B6B');
       const mark = await svgImg(MARK);
       if (mark) c.drawImage(mark, X + CW - P - 44, y, 44, 44);
-      y += 51 + 14;
+      y += HH + 14;
       box(X + P, y, IW, 80, 8, '#1B355E');
-      text('TESSR type', X + P + 16, y + 16, 700, 13, '#A3D4F5');
+      text('Your type', X + P + 16, y + 16, 700, 13, '#A3D4F5');
       font(900, 30);
       text(fit(m.type[0], IW - 32), X + P + 16, y + 36, 900, 30, '#fff');
       y += 80;
@@ -838,7 +887,7 @@ button{font-family:inherit;cursor:pointer}
       }
       if (partner) {
         y += 14;
-        const lead = 'Top partner: ';
+        const lead = 'Co-star: ';
         font(400, 13); const lw = c.measureText(lead).width;
         text(lead, X + P, y + 2, 400, 13, '#6B6B6B');
         font(700, 13); text(fit(partner, IW - lw), X + P + lw, y + 2, 700, 13, '#232323');
@@ -874,8 +923,8 @@ button{font-family:inherit;cursor:pointer}
     _s_none(m) {
       return h('div', { class: 'slide', style: { gap: '16px' } },
         (() => { const d = raw(ILLU_TIP, 'illo'); d.style.marginTop = '24px'; return d; })(),
-        h('div', { style: { fontSize: '36px', lineHeight: '1.08', fontWeight: 900 } }, 'Sorry, no wrap‑up this year.'),
-        h('div', { class: 'p18', style: { lineHeight: '1.45' } }, "Your TESSR story is just getting started. We can't wait to see what you make with your team in " + (m.year + 1) + '.'),
+        h('div', { style: { fontSize: '36px', lineHeight: '1.08', fontWeight: 900 } }, 'Not enough to wrap up… ', h('span', { class: 'or' }, 'yet'), '!'),
+        h('div', { class: 'p18', style: { lineHeight: '1.45' } }, "Your story has just started, so how about we wrap one for you next year? We can't wait to share your " + (m.year + 1) + ' story.'),
         h('div', { class: 'fill' }),
         h('button', { class: 'wbtn pri front', type: 'button', style: { height: '48px', fontSize: '16px' }, onclick: () => this._emit('close') }, 'Back to TESSR')
       );

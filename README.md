@@ -10,7 +10,15 @@
 | `demo.html` | Test page: sample JSON buttons, a JSON box and a live preview. |
 | `source/` | Source, pictures (TESSR logo from app.tessr.us, illustrations, mark) and `build.py`. Run `python build.py` to rebuild `tessr-wrapup.js`. |
 
-The JSON fields follow the spec "TESSR Yearly Wrap-up 2026 Spec".
+The JSON fields follow the spec "TESSR Yearly Wrap-up 2026 Spec", plus three optional fields that are not in the spec yet:
+
+| Field | Story | What it does |
+|---|---|---|
+| `comments_by_month` | all three | 12 numbers, January to December. |
+| `renditions_by_month` | artist | 12 numbers. |
+| `statuses_by_month` | reviewer, planner | 12 numbers: status changes the member made. |
+
+They fill the line under the most active month, such as "In those months, you commented 68 times and uploaded 47 renditions." Without them the line hides and the slide still works.
 
 ## Use in Vue
 
@@ -79,9 +87,10 @@ The member moves with a tap (left 30% goes back), a swipe, or the arrow keys.
 - `story` is read in any case (`"Artist"` works). An unknown story or broken JSON shows nothing and sends `error`. No data (`null`) shows nothing, with no event.
 - Whole numbers: every number in the JSON is rounded to a whole number when it comes in (0.5 rounds up). A number that rounds to 0 counts as 0, so its tile or slide hides. Points by month are rounded month by month, and the yearly total is the sum of those.
 - Which slides show: a slide whose number is 0 or empty is hidden.
-- `"story": "none"` shows the "Sorry, no wrap-up this year" screen.
-- Tip: one tip from the role's list (research page, section E: Artist 4, Reviewer 9, Planner 3), picked at random. The pick comes from `ws_user_role_id` (a number or a text code such as `"5lz9uep"`) and `year`, so a member sees the same tip every time and the card matches.
-- TESSR type: Reviewer = The Eagle Eye, Planner = The Conductor. An Artist gets The Finisher (completions, `hero`), The Problem Solver (`comments`) or The Steady Hand (`projects` + `episodes`): each number is divided by its typical value in `TYPICAL`, and the highest wins. A tie keeps the earlier type. The `TYPICAL` values are placeholders: set them from production counts before launch.
+- `"story": "none"` shows the "Not enough to wrap up… yet!" screen.
+- Tip: one tip from the role's list (Artist 4, Reviewer 9, Planner 3) plus 3 tips for everyone, picked at random. The pick comes from `ws_user_role_id` (a number or a text code such as `"5lz9uep"`) and `year`, so a member sees the same tip every time and the card matches.
+- TESSR type: Reviewer = The Seer, Planner = The Knight. An Artist gets The Torchbearer (completions, `hero`), The Wizard (`comments`) or The Guardian (`projects` + `episodes`): each number is divided by its typical value in `TYPICAL`, and the highest wins. A tie keeps the earlier type. The `TYPICAL` values are placeholders: set them from production counts before launch.
+- Episode level: the Planner cycle slide and card use the studio's own name from `entities_created` level 3. Artist and Reviewer always say "episodes", because their JSON has no level name.
 - Avatars: `profile_image` if set, otherwise `initial` on `color.bgColor` in `color.textColor`. A broken image falls back to the initial.
 
 ## Card image
