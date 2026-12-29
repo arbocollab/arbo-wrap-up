@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TESSR Wrap-up 2026 Demo</title>
-<meta name="claude:search" content="A test page for the TESSR 2026 year-end wrap-up story. Load a sample JSON for an Artist, Reviewer, Planner or No wrap-up member, edit the JSON, and see the tap-through story slides redraw in a popup. Shows spec errors in the JSON and lets you jump to any slide.">
+<meta name="claude:search" content="A test page for the TESSR 2026 year-end wrap-up story. Load a sample JSON for an Artist, Reviewer, Planner or No wrap-up member, edit the JSON, and see the story slides redraw in a popup. Shows spec errors in the JSON and lets you jump to any slide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;font:14px/1.5 Lato,ui-sans-serif,system-ui,sans-serif;color:#232323;background:#F3F5F8;display:grid;grid-template-columns:440px minmax(0,1fr);-webkit-font-smoothing:antialiased}
+body{margin:0;font:14px/1.5 Lato,ui-sans-serif,system-ui,sans-serif;color:#232323;background:#F3F5F8;display:grid;grid-template-columns:380px minmax(0,1fr);-webkit-font-smoothing:antialiased}
 button,select,textarea{font:inherit;color:inherit}
 .panel{background:#fff;border-right:1px solid #E4E7EC;display:flex;flex-direction:column;gap:14px;padding:20px;height:100vh;overflow:auto}
 h1{font-size:18px;font-weight:900;margin:0}
-.samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.samples{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
+.samples .btn{padding-left:8px;padding-right:8px;white-space:nowrap}
 .btn{height:34px;padding:0 10px;white-space:nowrap;border:1px solid #D7D7D7;border-radius:6px;background:#fff;font-weight:700;cursor:pointer}
 .btn:hover{border-color:#3C9BFA;color:#3C9BFA}
 .btn:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #3C9BFA;outline-offset:1px}
@@ -41,10 +42,10 @@ select{height:34px;border:1px solid #D7D7D7;border-radius:6px;padding:0 8px;back
 .list div{height:40px;background:#fff}
 .overlay{position:absolute;inset:0;background:rgba(35,35,35,.6);display:flex;align-items:center;justify-content:center;padding:24px}
 .overlay[hidden]{display:none}
-tessr-wrapup{width:420px;height:min(760px,calc(100vh - 48px))}
+tessr-wrapup{width:min(884px,100%);height:min(476px,calc(100vh - 48px))}
 .toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#232323;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-@media(max-width:900px){body{grid-template-columns:1fr}.panel{height:auto;border-right:0}.stagewrap{height:860px}}
+@media(max-width:900px){body{grid-template-columns:1fr}.panel{height:auto;border-right:0}.stagewrap{height:560px}}
 </style>
 </head>
 <body>

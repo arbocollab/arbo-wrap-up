@@ -1,22 +1,20 @@
-"""Builds ../tessr-wrapup.js from tessr-wrapup.src.js and the SVG pictures.
+"""Builds ../tessr-wrapup.js from tessr-wrapup.src.js, the TESSR logo and the Teo pictures in teo/.
 
 Run:  python build.py
 """
+import base64
 import pathlib
 import re
 
 here = pathlib.Path(__file__).resolve().parent
 
 
-def svg(name):
-    text = (here / name).read_text(encoding="utf-8")
-    text = re.sub(r"<metadata>.*?</metadata>", "", text, flags=re.S)
-    text = re.sub(r'\s+xmlns:c2pa="[^"]*"', "", text)
-    if name == "mark-yellow.svg":
-        # The file also fills the eyes and T in yellow, which hides the face. Keep only the cut-out shape.
-        text = re.sub(r'<path[^>]*fill-rule="nonzero"[^>]*>\s*</path>', "", text)
-    text = re.sub(r">\s+<", "><", text.strip())
-    return text.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ")
+def teo():
+    kinds = {".svg": "image/svg+xml", ".png": "image/png"}
+    out = {}
+    for f in sorted((here / "teo").iterdir()):
+        out[f.stem] = "data:" + kinds[f.suffix] + ";base64," + base64.b64encode(f.read_bytes()).decode("ascii")
+    return "{\n" + ",\n".join("    " + k + ": '" + v + "'" for k, v in out.items()) + "\n  }"
 
 
 src = (here / "tessr-wrapup.src.js").read_text(encoding="utf-8")
@@ -34,10 +32,9 @@ def logo():
 
 
 src = src.replace("/*@LOGO@*/", logo())
-for key, file in [("ILLU_COVER", "success.svg"), ("ILLU_TIP", "processing.svg"), ("MARK", "mark-yellow.svg")]:
-    marker = "/*@" + key + "@*/"
-    assert src.count(marker) == 1, key
-    src = src.replace(marker, svg(file))
+marker = "/*@TEO@*/{}"
+assert src.count(marker) == 1
+src = src.replace(marker, teo())
 
 out = here.parent / "tessr-wrapup.js"
 out.write_text(src, encoding="utf-8", newline="\n")

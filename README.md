@@ -8,7 +8,7 @@
 |---|---|
 | `tessr-wrapup.js` | The component. One file, no dependencies. Pictures are inside it. |
 | `demo.html` | Test page: sample JSON buttons, a JSON box and a live preview. |
-| `source/` | Source, pictures (TESSR logo from app.tessr.us, illustrations, mark) and `build.py`. Run `python build.py` to rebuild `tessr-wrapup.js`. |
+| `source/` | Source, pictures (TESSR logo from app.tessr.us, and Teo the mascot in `teo/`) and `build.py`. Run `python build.py` to rebuild `tessr-wrapup.js`. |
 
 The JSON fields follow the spec "TESSR Yearly Wrap-up 2026 Spec", plus three optional fields that are not in the spec yet:
 
@@ -54,10 +54,10 @@ They fill the line under the most active month, such as "In those months, you co
 
 ## Size
 
-The story is drawn at 420 × 760 and scales down to fit its box, keeping its shape. Set the size with CSS:
+The story is a wide pop-up, drawn at 884 × 476. It scales down to fit its box and keeps its shape. Set the size with CSS:
 
 ```css
-tessr-wrapup { width: 420px; height: min(760px, calc(100vh - 48px)); }
+tessr-wrapup { width: min(884px, 100%); height: min(476px, calc(100vh - 48px)); }
 ```
 
 ## API
@@ -79,7 +79,9 @@ tessr-wrapup { width: 420px; height: min(760px, calc(100vh - 48px)); }
 | Getter | `picks` | The TESSR type and tip this member gets, or `null` when there is no story. |
 | Static | `TessrWrapup.check(json)` | Lists errors and warnings against the spec, such as missing fields or numbers sent as text. Useful in tests. |
 
-The member moves with a tap (left 30% goes back), a swipe, or the arrow keys.
+The member moves with the round Next arrow, the progress bars at the top (click one to go to that slide), a swipe, or the arrow keys. The Next arrow appears when the animation of the slide ends.
+
+The layout is for desktop. On a phone in portrait the whole story shrinks to the screen width, so the text is very small.
 
 ## What the component decides
 
@@ -103,10 +105,12 @@ Where the save works:
 - `demo.html` opened from your PC: yes.
 - The demo artifact on claude.ai: no. claude.ai blocks downloads that a page starts itself, so the button only shows a short message there.
 
-The PNG draws the TESSR logo and mark from `data:` images. If TESSR's security policy (CSP) blocks `data:` images, the PNG still saves, but without them. On iPhone and iPad, Safari opens the image in a preview or share sheet instead of a Downloads folder.
+The logo in the PNG and the Teo pictures on the slides are `data:` images. TESSR's security policy (CSP) must allow `img-src data:`. If it blocks them, Teo does not show and the PNG saves without the logo. On iPhone and iPad, Safari opens the image in a preview or share sheet instead of a Downloads folder.
 
 ## Not done yet
 
 - Fonts: Lato loads from Google Fonts unless `no-font` is set. If TESSR blocks Google Fonts, set `no-font` and load Lato in TESSR.
 - `TYPICAL` values for the Artist type are placeholders.
 - Not tested inside TESSR's Vue popup.
+- No music.
+- No phone layout.
