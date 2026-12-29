@@ -1,4 +1,4 @@
-"""Builds ../tessr-wrapup.js from tessr-wrapup.src.js, the TESSR logo and the Teo pictures in teo/.
+"""Builds ../tessr-wrapup.js from tessr-wrapup.src.js, sound.src.js, the TESSR logo and the Teo pictures in teo/.
 
 Run:  python build.py
 """
@@ -35,6 +35,9 @@ src = src.replace("/*@LOGO@*/", logo())
 marker = "/*@TEO@*/{}"
 assert src.count(marker) == 1
 src = src.replace(marker, teo())
+sound = "/*@SOUND@*/\n"
+assert src.count(sound) == 1
+src = src.replace(sound, (here / "sound.src.js").read_text(encoding="utf-8"))
 
 out = here.parent / "tessr-wrapup.js"
 out.write_text(src, encoding="utf-8", newline="\n")

@@ -149,6 +149,12 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .x:hover{color:var(--hover)}
 :host([hide-close]) .x{display:none}
 :host([hide-close]) .progress{right:20px}
+.sound{position:absolute;top:7px;right:50px;z-index:4;width:34px;height:34px;padding:0;border:0;background:none;border-radius:50%;color:var(--chrome-x);display:grid;place-items:center}
+.sound:hover{color:var(--hover)}
+.sound[aria-pressed=false] .off,.sound[aria-pressed=true] .on{display:none}
+.stage:has(.sound) .progress{right:92px}
+:host([hide-close]) .sound{right:12px}
+:host([hide-close]) .stage:has(.sound) .progress{right:54px}
 .logo{position:absolute;top:34px;left:20px;z-index:4;height:20px;width:auto;color:var(--logo);pointer-events:none}
 .logo .lg-face{fill:var(--lg-face)}
 .logo .lg-mark{fill:var(--lg-mark)}
@@ -673,6 +679,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     return out;
   }
 
+/*@SOUND@*/
   // ---------- the element ----------
   class TessrWrapup extends HTMLElement {
     static check(json) { return check(json); }
@@ -687,7 +694,15 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
       this._stage = h('div', { class: 'stage', part: 'stage' });
       root.append(this._stage);
       this._onKey = this._onKey.bind(this);
-      this._ro = new ResizeObserver(() => this._fit());
+      this._sound = makeSound(this._stage, () => this.isConnected && this.getClientRects().length > 0);
+      let shown = false; // the popup can hide and show the same element
+      this._ro = new ResizeObserver(() => {
+        this._fit();
+        const now = this.clientWidth > 0 && this.clientHeight > 0;
+        if (now === shown) return;
+        shown = now;
+        if (now) this._sound.enter(this._m.order[this._i]); else this._sound.leave();
+      });
       let sx = null, sy = null;
       this._stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
       this._stage.addEventListener('pointerup', (e) => {
@@ -705,12 +720,14 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
         document.head.append(h('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800;900&display=swap', 'data-tessr-wrapup-font': '' }));
       }
       window.addEventListener('keydown', this._onKey);
+      this._sound.connect();
       this._ro.observe(this);
       this._render();
       if (document.fonts) document.fonts.ready.then(() => this._place());
     }
     disconnectedCallback() {
       window.removeEventListener('keydown', this._onKey);
+      this._sound.disconnect();
       this._ro.disconnect();
     }
 
@@ -743,7 +760,10 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     next() { this.goTo(this._i + 1); }
     prev() { this.goTo(this._i - 1); }
 
-    _emit(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail })); }
+    _emit(name, detail) {
+      if (name === 'close') this._sound.leave();
+      this.dispatchEvent(new CustomEvent(name, { detail }));
+    }
     _fit() {
       const w = this.clientWidth, hh = this.clientHeight;
       if (!w || !hh) return;
@@ -769,7 +789,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
       if (!this.isConnected) return;
       const m = this._m;
       this._run = (this._run || 0) + 1; // stops the timers of the slide before
-      if (!m.order.length) { this._stage.replaceChildren(); this._stage.hidden = true; return; }
+      if (!m.order.length) { this._stage.replaceChildren(); this._stage.hidden = true; this._sound.leave(); return; }
       this._stage.hidden = false;
       const i = Math.min(this._i, m.order.length - 1);
       this._i = i;
@@ -791,10 +811,11 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
       x.innerHTML = ICON_X;
       const segs = m.order.length > 1 ? h('div', { class: 'progress', role: 'group', 'aria-label': 'Wrap-up progress' },
         m.order.map((_, n) => h('button', { type: 'button', class: n <= i ? 'on' : null, 'aria-current': n === i ? 'step' : null, 'aria-label': 'Go to slide ' + (n + 1), onclick: () => this.goTo(n) }))) : null;
-      st.replaceChildren(...[slide, raw(LOGO).firstChild, segs, x].filter(Boolean));
+      st.replaceChildren(...[slide, raw(LOGO).firstChild, segs, kind === 'none' ? null : this._sound.button(), x].filter(Boolean));
       this._fit();
       this._place();
       this._play(slide);
+      this._sound.enter(kind);
       if (onSeg && segs) segs.children[i].focus();
       else if (onNext) { const f = st.querySelector('[data-next]') || x; f.focus(); }
       this._emit('slidechange', { index: i, kind, total: m.order.length });

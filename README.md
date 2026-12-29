@@ -105,6 +105,17 @@ The layout is for desktop. On a phone in portrait the whole story shrinks to the
 - Episode level: the Planner cycle slide and card use the studio's own name from `entities_created` level 3. Artist and Reviewer always say "episodes", because their JSON has no level name.
 - Avatars: `profile_image` if set, otherwise `initial` on `color.bgColor` in `color.textColor`. A broken image falls back to the initial.
 
+## Sound
+
+The wrap-up plays background music and short sound effects. The browser makes all the sound from code, so there are no audio files and nothing to load.
+
+- It starts after the member's first click or key press on the page. Browsers block sound before that.
+- It stops when `close` fires, or when the popup hides or removes the component.
+- The mute button is next to the X. The choice is saved in `localStorage` as `tessr-wrapup-muted`.
+- It stays silent on the "no wrap-up" screen, and when the member's device is set to reduce motion.
+
+The source is `source/sound.src.js`.
+
 ## Card image
 
 "Download image" draws the card on a canvas (no extra library) and saves `tessr-wrap-up-2026.png`, 1080 × 1350. The file name holds no member name.
@@ -122,5 +133,5 @@ The logo in the PNG and the Teo pictures on the slides are `data:` images. TESSR
 - Fonts: Lato loads from Google Fonts unless `no-font` is set. If TESSR blocks Google Fonts, set `no-font` and load Lato in TESSR.
 - `TYPICAL` values for the Artist type are placeholders.
 - Not tested inside TESSR's Vue popup.
-- No music.
+- Sound: not tested in Safari or on phones.
 - No phone layout.
