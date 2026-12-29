@@ -57,8 +57,17 @@ They fill the line under the most active month, such as "In those months, you co
 The story is a wide pop-up, drawn at 884 × 476. It scales down to fit its box and keeps its shape. Set the size with CSS:
 
 ```css
-tessr-wrapup { width: min(884px, 100%); height: min(476px, calc(100vh - 48px)); }
+tessr-wrapup {
+  position: relative;
+  display: block;
+  width: min(884px, calc((100vh - 48px) * 884 / 476));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 884 / 476;
+}
 ```
+
+If your popup sets the size with its own class on the tag, put these lines in that class. Remove any old fixed size, such as 420 × 760: it makes the story very small. The component does not draw the dark background behind the popup. Your popup must add it.
 
 ## API
 
