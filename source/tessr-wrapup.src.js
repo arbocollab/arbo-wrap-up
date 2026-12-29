@@ -33,11 +33,11 @@
   // Artist gets the type whose number is highest against its TYPICAL value (no comparison between members).
   // Each type: name, description, four-letter word, the traits behind the word.
   const TYPES = {
-    finisher: ['The Torchbearer', 'You carry the light and keep the flame going, with great motivation, until every piece is complete.', 'FIRE', 'Focused • Inspiring • Resilient • Enduring'],
-    solver: ['The Wizard', 'You work through challenges until everything falls into place, using your skills and knowledge.', 'CAST', 'Calm • Adaptable • Solution-Oriented • Tenacious'],
-    steady: ['The Guardian', "You're tireless and always present, keeping things flowing steadily and never giving up, whatever the setbacks.", 'TRUE', 'Tireless • Reliable • Unwavering • Ever-Present'],
-    eagle: ['The Seer', 'You see what others miss, bringing every piece into focus with your notes and sketches.', 'VIEW', 'Visionary • Intuitive • Eagle-Eyed • Watchful'],
-    conductor: ['The Knight', 'You never shy away from your assignments, carrying out every one with a diligence that everyone can rely on.', 'BOLD', 'Balanced • Organised • Laser-Focused • Diligent']
+    finisher: ['The Torchbearer', 'You carry the light and keep the flame going, with great motivation, until every piece is complete.', 'Focused • Inspiring • Resilient • Enduring'],
+    solver: ['The Wizard', 'You work through challenges until everything falls into place, using your skills and knowledge.', 'Calm • Adaptable • Solution-Oriented • Tenacious'],
+    steady: ['The Guardian', "You're tireless and always present, keeping things flowing steadily and never giving up, whatever the setbacks.", 'Tireless • Reliable • Unwavering • Ever-Present'],
+    eagle: ['The Seer', 'You see what others miss, bringing every piece into focus with your notes and sketches.', 'Visionary • Intuitive • Eagle-Eyed • Watchful'],
+    conductor: ['The Knight', 'You never shy away from your assignments, carrying out every one with a diligence that everyone can rely on.', 'Balanced • Organised • Laser-Focused • Diligent']
   };
   // Typical yearly numbers for an Artist. Set them from production counts before launch.
   const TYPICAL = { completions: 150, comments: 150, projectsEpisodes: 10 };
@@ -276,8 +276,6 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .row3 .tgrid{top:177px;bottom:auto;height:180px;display:flex;justify-content:center}
 .row3 .tile{flex:0 0 232px;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .row3 .tile strong,.row3 .tile .w{align-self:flex-end}
-.row3 .tile.solo strong,.row3 .tile.solo .w{align-self:flex-start}
-.row3 .tile.solo{gap:14px}
 
 /* Weekday */
 .s-weekday{display:grid;grid-template-columns:55% 45%}
@@ -313,7 +311,6 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .s-tip .shade{left:131px;top:305px;width:167px;height:15px;animation:fadein .6s ease-out .2s both}
 .tcard{position:absolute;left:382px;width:380px;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:center}
 .tcard h2{position:relative;font-weight:900;font-size:40px;line-height:1.1;animation:up .45s ease-out .4s both}
-.tcard .y{font-size:16px;line-height:1.45;margin-top:8px;color:#4B5563;animation:up .45s ease-out .55s both}
 .bulb{position:absolute;left:326px;top:-44px;width:84px;height:84px;transform:rotate(30deg)}
 .bulb svg{display:block;width:100%;height:100%;overflow:visible}
 .ray{animation:ray 3.2s ease-out infinite both}
@@ -335,7 +332,6 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .who .k{font-size:21px;animation:up .45s ease-out both}
 .who h2{font-weight:900;font-size:65px;line-height:1.02;letter-spacing:-.02em;margin:5px 0 12px;color:var(--orange);animation:up .45s ease-out .5s both}
 .who .d{font-size:19px;line-height:1.45;max-width:430px;animation:up .45s ease-out .9s both}
-.who .w{font-weight:900;font-size:28px;line-height:1;letter-spacing:.12em;margin-top:16px;animation:fadein .4s ease-out 1.3s both}
 .who .t{margin-top:10px;border:2px solid var(--orange);border-radius:999px;padding:8px 18px;font-size:16px;line-height:1.3;font-weight:700;color:var(--orange);white-space:nowrap;animation:fadein .4s ease-out 1.3s both}
 .who .t em{font-style:normal;font-weight:900;color:#fff}
 .who .t i{font-style:normal;font-size:11px;vertical-align:2px;margin:0 3px}
@@ -348,11 +344,9 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .scard h2 .b{font-weight:900;color:var(--orange);line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:fadein .4s ease-out .8s both}
 .scard .c{font-size:22px;margin-top:2px;animation:fadein .4s ease-out 1.2s both}
 .scard .r{font-size:18px;color:#4B5563;margin-top:8px;animation:fadein .4s ease-out 1.6s both}
-.scard .ty{margin-top:10px;line-height:1.25;animation:fadein .4s ease-out 1.6s both}
-.scard .ty small,.costar small{display:block;font-size:12px;color:#6B7280}
-.scard .ty b{font-weight:900;font-size:22px}
-.btnrow{display:flex;gap:8px;margin-top:16px;animation:fadein .4s ease-out 4.7s both}
-.btnrow .pill{font-size:16px;padding:9px 18px}
+.costar small{display:block;font-size:12px;color:#6B7280}
+.btnrow{display:flex;margin-top:20px;animation:fadein .4s ease-out 4.7s both}
+.btnrow .pill{font-weight:400}
 .sgrid{display:grid;grid-template-columns:180px 180px;grid-auto-rows:147px;gap:10px;justify-content:end}
 .sgrid.co{grid-auto-rows:116px}
 .st{border-radius:14px;background:var(--orange300);padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;animation:up .4s ease-out 2.4s both}
@@ -1038,8 +1032,8 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     _s_entities(m) {
       return h('div', { class: 'row3' },
         h('h2', { class: 'mhead' }, this._say('Your plans tell their own story')),
-        h('div', { class: 'tgrid' }, m.ents.slice(0, 3).map((e, n) => h('div', { class: 'tile solo' },
-          this._count('strong', null, e.count, 230 + n * 150, 1080), h('span', { class: 'w' }, e.name)))));
+        h('div', { class: 'tgrid' }, m.ents.slice(0, 3).map((e, n) => h('div', { class: 'tile' },
+          h('span', { class: 'l' }, 'You built'), this._count('strong', null, e.count, 230 + n * 150, 1080), h('span', { class: 'w' }, e.name.toLowerCase())))));
     }
     _s_weekday(m) {
       const wv = m.weekday, total = sum(wv), mx = Math.max(...wv), wi = wv.indexOf(mx);
@@ -1080,7 +1074,6 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
         h('div', { class: 'shade' }), this._teo('painter'),
         h('div', { class: 'tcard' },
           h('h2', null, 'A little look ', h('br'), 'behind the scenes', bulb),
-          h('p', { class: 'y' }, 'One small thing that can save you time in ' + (m.year + 1) + '.'),
           h('div', { class: 'tipbox' }, h('h3', null, t.title), h('p', null, t.how))),
         this._nextBtn('corner'));
     }
@@ -1093,9 +1086,8 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
           h('div', { class: 'k' }, 'Bringing your story to life, you became '),
           h('h2', null, t[0]),
           h('p', { class: 'd' }, t[1]),
-          h('div', { class: 'w' }, t[2]),
-          // The first letter of each trait is white, so the word above can be read along the line.
-          h('div', { class: 't' }, t[3].split(' • ').map((x, k) => [k ? h('i', null, ' • ') : null, h('em', null, x[0]), x.slice(1)]).flat())),
+          // The first letter of each trait is white. Together they spell a word, such as FIRE.
+          h('div', { class: 't' }, t[2].split(' • ').map((x, k) => [k ? h('i', null, ' • ') : null, h('em', null, x[0]), x.slice(1)]).flat())),
         this._nextBtn('corner'));
     }
     _cardStats(m) {
@@ -1128,10 +1120,8 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
           h('div', null,
             h('h2', null, h('span', { class: 'a' }, T[0] + (m.name ? ', ' : ' ')), m.name ? h('span', { class: 'b' }, m.name + ', ') : null, h('span', { class: 'c' }, T[1])),
             h('p', { class: 'r' }, ROLL),
-            h('p', { class: 'ty' }, h('small', null, 'Your type '), h('b', null, m.type[0])),
             h('div', { class: 'btnrow' },
-              h('button', { class: 'pill pri', type: 'button', onclick: (e) => this._download(e.currentTarget) }, 'Download image'),
-              h('button', { class: 'pill', type: 'button', onclick: () => this._emit('close') }, 'Back to TESSR'))),
+              h('button', { class: 'pill pri', type: 'button', onclick: (e) => this._download(e.currentTarget) }, 'Download image'))),
           grid));
     }
 
