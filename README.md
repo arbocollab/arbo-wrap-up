@@ -101,6 +101,7 @@ The layout is for desktop. On a phone in portrait the whole story shrinks to the
 - `"story": "none"` shows the "Not enough to wrap up… yet!" screen.
 - Tip: one tip from the role's list (Artist 4, Reviewer 9, Planner 3) plus 3 tips for everyone, picked at random. The pick comes from `ws_user_role_id` (a number or a text code such as `"5lz9uep"`) and `year`, so a member sees the same tip every time and the card matches.
 - TESSR type: Reviewer = The Seer, Planner = The Knight. An Artist gets The Torchbearer (completions, `hero`), The Wizard (`comments`) or The Guardian (`projects` + `episodes`): each number is divided by its typical value in `TYPICAL`, and the highest wins. A tie keeps the earlier type. The `TYPICAL` values are placeholders: set them from production counts before launch.
+- Process level: the Planner top people slide uses the studio's own name from `entities_created` level 2, as sent. No plural is added. Without a name it says "processes".
 - Episode level: the Planner cycle slide and card use the studio's own name from `entities_created` level 3. Artist and Reviewer always say "episodes", because their JSON has no level name.
 - Avatars: `profile_image` if set, otherwise `initial` on `color.bgColor` in `color.textColor`. A broken image falls back to the initial.
 

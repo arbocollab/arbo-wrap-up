@@ -260,7 +260,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .pods{position:absolute;left:128px;right:128px;bottom:0;height:247px;display:flex;justify-content:center;align-items:flex-end;gap:12px;z-index:2}
 .pd{position:relative;flex:0 0 201px;display:flex;flex-direction:column;align-items:center;padding-top:14px;border-radius:14px 14px 0 0;animation:podium .55s ease-out both}
 .pd b{font-weight:900;font-size:32px;line-height:1.2}
-.pd small{font-size:13px;line-height:1.3;margin-top:6px}
+.pd small{font-size:13px;line-height:1.3;margin-top:6px;padding:0 8px;text-align:center}
 .pd.p1{height:227px;background:var(--orange);animation-delay:.5s}
 .pd.p2{height:153px;background:var(--blue);color:#fff;animation-delay:.85s}
 .pd.p3{height:109px;background:var(--black);color:#fff;animation-delay:1.2s}
@@ -555,6 +555,9 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     // The studio's own name for the episode level, such as "Episodes".
     const lv3 = m.entities.find((e) => e.level === 3 && e.name.trim());
     m.levelName = lv3 ? lv3.name.trim().toLowerCase() : 'episodes';
+    // The studio's own name for the process level, used as sent (no plural added).
+    const lv2 = m.entities.find((e) => e.level === 2 && e.name.trim());
+    m.processName = lv2 ? lv2.name.trim().toLowerCase() : '';
     const pointsTotal = m.points ? sum(m.points) : 0;
     m.pointsTotal = pointsTotal;
     m.show = {
@@ -1034,7 +1037,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     }
     _s_people(m) {
       const rev = m.story === 'reviewer';
-      const line = (c) => (rev ? fmt(c) + (c === 1 ? ' piece assigned' : ' pieces assigned') : fmt(c) + (c === 1 ? ' process shared' : ' processes shared'));
+      const line = (c) => (rev ? fmt(c) + (c === 1 ? ' piece assigned' : ' pieces assigned') : fmt(c) + ' ' + (m.processName || (c === 1 ? 'process' : 'processes')) + ' shared');
       return h('div', null, confetti(),
         h('div', { class: 'ptop' }, h('h2', null, "Guess who you've worked with the most this year"), h('p', { class: 'sub16' }, this._say('Perhaps a little celebration is in order?'))),
         this._podium(m.people.map((p) => ({ name: str(p.display_name), avatar: this._avatar(p), note: line(num(p.count)) }))));
