@@ -79,7 +79,7 @@ If your popup sets the size with its own class on the tag, put these lines in th
 | Attribute | `no-font` | Does not load the Lato font from Google Fonts (use when TESSR already loads Lato). |
 | Event | `close` | The member pressed X, or "Back to TESSR" on the "no wrap-up" screen. Close the popup. |
 | Event | `error` | The data cannot be a wrap-up: not valid JSON, not one object, or an unknown `story`. `detail = { message }`. The component shows nothing. Hide the entry point and log the message. |
-| Event | `download` | The member pressed "Download image" on the card. `detail = { blob, filename }`. The component then saves the PNG itself. Call `event.preventDefault()` to stop that and save it your own way. |
+| Event | `download` | The member pressed "Download" on the card. `detail = { blob, filename }`. The component then saves the PNG itself. Call `event.preventDefault()` to stop that and save it your own way. |
 | Event | `downloaderror` | The PNG could not be made. `detail = { message }`. |
 | Event | `slidechange` | `detail = { index, kind, total }`, for analytics. |
 | Method | `goTo(i)`, `next()`, `prev()` | Moves between slides. |
@@ -118,7 +118,7 @@ The source is `source/sound.src.js`.
 
 ## Card image
 
-"Download image" draws the card on a canvas (no extra library) and saves `tessr-wrap-up-2026.png`, 1080 × 1350. The file name holds no member name.
+"Download" draws the card on a canvas (no extra library) and saves `tessr-wrap-up-2026.png`, 1080 × 1350. The file name holds no member name.
 
 Where the save works:
 

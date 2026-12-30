@@ -444,7 +444,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
   const plural = (n, one, many) => (n === 1 ? one : many);
   const str = (v) => (v == null ? '' : String(v));
 
-  const THANKS = ['Thank you', 'for sharing your story with us']; // the name goes between the two
+  const THANKS = ['Thank you', (year) => 'for sharing your ' + year + ' with us']; // the name goes between the two
   const ROLL = 'And... roll credits 🎬';
 
   function h(tag, attrs, ...kids) {
@@ -1177,7 +1177,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
           h('div', { class: 'words' },
             h('p', null, 'Every great story has a main character. ', h('br'), "And right now, it's you" + (m.name ? ', ' + m.name : '') + '!'),
             h('h2', null, 'Ready to ', h('br'), 'unwrap ', h('br'), 'your story?'),
-            h('button', { class: 'pill', type: 'button', 'data-next': '', onclick: () => this.next() }, 'Unwrap')))
+            h('button', { class: 'pill', type: 'button', 'data-next': '', onclick: () => this.next() }, 'Unwrap ' + m.year)))
       );
     }
     _s_hero(m) {
@@ -1386,10 +1386,10 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
         deco('0 0 1040 560', ring(1040, 0, 170, '#3C9BFA') + ring(0, 560, 160, '#3C9BFA') + ring(930, 600, 130, '#fff', 16), true),
         h('div', { class: 'scard' },
           h('div', null,
-            h('h2', null, h('span', { class: 'a' }, T[0] + (m.name ? ', ' : ' ')), m.name ? h('span', { class: 'b' }, m.name + ', ') : null, h('span', { class: 'c' }, T[1])),
+            h('h2', null, h('span', { class: 'a' }, T[0] + (m.name ? ', ' : ' ')), m.name ? h('span', { class: 'b' }, m.name + ', ') : null, h('span', { class: 'c' }, T[1](m.year))),
             h('p', { class: 'r' }, ROLL),
             h('div', { class: 'btnrow' },
-              h('button', { class: 'pill pri', type: 'button', onclick: (e) => this._download(e.currentTarget) }, 'Download image'))),
+              h('button', { class: 'pill pri', type: 'button', onclick: (e) => this._download(e.currentTarget) }, 'Download'))),
           grid));
     }
 
@@ -1448,7 +1448,7 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
         while (s > 16 && c.measureText(m.name + ',').width > IW) font(900, --s);
         text(fit(m.name, IW - 6) + ',', X + P, y + (30 - s) / 2, 900, s, '#F7941D'); y += nameH;
       }
-      text(THANKS[1], X + P, y, 400, 19, '#232323'); y += 26;
+      text(THANKS[1](m.year), X + P, y, 400, 19, '#232323'); y += 26;
       text(ROLL, X + P, y, 400, 19, '#232323'); y += 26 + 12;
       text('Your type', X + P, y, 400, 12, '#6B6B6B');
       font(900, 20); text(fit(m.type[0], IW), X + P, y + 16, 900, 20, '#232323'); y += 41;
