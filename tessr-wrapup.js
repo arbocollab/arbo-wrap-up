@@ -359,10 +359,10 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
 .scard{position:absolute;left:67px;top:83px;width:750px;height:350px;z-index:2;background:var(--paper);border-radius:22px;padding:0 20px 0 24px;display:grid;grid-template-columns:324px 1fr;column-gap:12px;align-items:center;animation:up .45s ease-out both}
 .scard h2{line-height:1.2}
 .scard h2 span{display:block}
-.scard .a{font-weight:900;font-size:40px;animation:fadein .4s ease-out .4s both}
-.scard h2 .b{font-weight:900;color:var(--orange);line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:fadein .4s ease-out .8s both}
-.scard .c{font-size:22px;margin-top:2px;animation:fadein .4s ease-out 1.2s both}
-.scard .r{font-size:18px;color:#4B5563;margin-top:8px;animation:fadein .4s ease-out 1.6s both}
+.scard .a{font-weight:900;font-size:32px;animation:fadein .4s ease-out .4s both}
+.scard h2 .b{font-weight:900;font-size:32px;color:var(--orange);line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;animation:fadein .4s ease-out .8s both}
+.scard .c{font-size:20px;line-height:1.4;margin-top:2px;animation:fadein .4s ease-out 1.2s both}
+.scard .r{font-size:20px;line-height:1.4;animation:fadein .4s ease-out 1.6s both}
 .costar small{display:block;font-size:12px;color:#6B7280}
 .btnrow{display:flex;margin-top:20px;animation:fadein .4s ease-out 4.7s both}
 .btnrow .pill{font-weight:400}
@@ -1073,10 +1073,9 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
     _place() {
       const name = this._stage.querySelector('.scard .b');
       if (name) {
-        let size = 28;
-        name.style.whiteSpace = 'nowrap'; name.style.width = 'max-content';
-        do name.style.fontSize = size + 'px'; while (name.offsetWidth > 324 && --size >= 20);
-        name.style.whiteSpace = name.style.width = '';
+        // A long name goes to a second line. It gets smaller only when two lines are not enough.
+        let size = 32;
+        do name.style.fontSize = size + 'px'; while (name.scrollHeight > name.clientHeight + 1 && --size >= 20);
       }
       const n = this._stage.querySelector('.score .n');
       if (n) this._stage.querySelector('.slide').style.setProperty('--dx', (446 + n.offsetWidth / 2 - 567) + 'px');
@@ -1438,21 +1437,21 @@ button:focus-visible{outline:3px solid #0B5CAD;outline-offset:2px}
       const rows = Math.ceil(stats.length / 2);
       const P = 22, G = 8, SH = 76, X = 20, CW = 380, IW = CW - P * 2;
       const partner = m.people.length ? str(m.people[0].display_name) : '';
-      const nameH = m.name ? 28 : 0;
-      const CH = P + 36 + nameH + 24 + 8 + 20 + 12 + 40 + (rows ? 14 + rows * SH + (rows - 1) * G : 0) + (partner ? G + 46 : 0) + P;
+      const nameH = m.name ? 36 : 0;
+      const CH = P + 36 + nameH + 26 + 26 + 12 + 41 + (rows ? 14 + rows * SH + (rows - 1) * G : 0) + (partner ? G + 46 : 0) + P;
       const Y = Math.max(50, Math.round((LH - CH) / 2) + 10);
       box(X, Y, CW, CH, 20, '#FDF8F4');
       let y = Y + P;
       text(THANKS[0] + (m.name ? ',' : ''), X + P, y, 900, 30, '#232323'); y += 36;
       if (m.name) {
-        let s = 22; font(900, s);
+        let s = 30; font(900, s);
         while (s > 16 && c.measureText(m.name + ',').width > IW) font(900, --s);
-        text(fit(m.name, IW - 6) + ',', X + P, y + (22 - s) / 2, 900, s, '#F7941D'); y += nameH;
+        text(fit(m.name, IW - 6) + ',', X + P, y + (30 - s) / 2, 900, s, '#F7941D'); y += nameH;
       }
-      text(THANKS[1], X + P, y, 400, 18, '#232323'); y += 24 + 8;
-      text(ROLL, X + P, y, 400, 14, '#4B5563'); y += 20 + 12;
-      text('Your type', X + P, y, 400, 11, '#6B7280');
-      font(900, 20); text(fit(m.type[0], IW), X + P, y + 15, 900, 20, '#232323'); y += 40;
+      text(THANKS[1], X + P, y, 400, 19, '#232323'); y += 26;
+      text(ROLL, X + P, y, 400, 19, '#232323'); y += 26 + 12;
+      text('Your type', X + P, y, 400, 12, '#6B6B6B');
+      font(900, 20); text(fit(m.type[0], IW), X + P, y + 16, 900, 20, '#232323'); y += 41;
       if (rows) {
         y += 14;
         const SW = (IW - G) / 2;
